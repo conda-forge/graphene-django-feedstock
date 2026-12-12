@@ -25,9 +25,9 @@ requirements:
     - pip
     - setuptools
   run:
+    - python >=${{ python_min }}
     - django-filter
     - djangorestframework
-    - python >=${{ python_min }}
     - graphene >=3.0,<4
     - graphql-core >=3.1.0,<4
     - graphql-relay >=3.1.1,<4
@@ -38,7 +38,9 @@ requirements:
 tests:
   - python:
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - python -c "from django.conf import settings; settings.configure(DEBUG=False, INSTALLED_APPS=['graphene_django']); import graphene_django"
 about:
